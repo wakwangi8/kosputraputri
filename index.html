@@ -2,292 +2,244 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>KALA TENUN - Sistem Pemasaran</title>
+<title>CLEMENTI HOUSE - Sistem Manajemen Kos</title>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
 <style>
+/* ===== GLOBAL ===== */
 body{
- margin:0;font-family:Arial,sans-serif;
- background:
- linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),
- url("tenun-bg.jpg") repeat;
- background-size:300px;
+  font-family:'Poppins',sans-serif;
+  margin:0;
+  color:#333;
+  min-height:100vh;
+
+  /* BACKGROUND NUANSA KOS */
+  background:
+    linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,.06) 0,
+      rgba(255,255,255,.06) 60px,
+      rgba(0,0,0,.06) 60px,
+      rgba(0,0,0,.06) 120px
+    ),
+    linear-gradient(135deg,#2c3e50,#4b134f,#c94b4b);
 }
-#login{
- width:320px;margin:120px auto;
- background:rgba(255,255,255,.95);
- padding:25px;border-radius:8px;
- box-shadow:0 0 20px rgba(0,0,0,.6);
+
+/* ===== HEADER ===== */
+.header{
+  position:relative;
+  text-align:center;
+  padding:50px 10px;
+  color:#fff;
 }
-#login h2{text-align:center;color:#1e5a6a}
-#login input{width:100%;padding:8px;margin:8px 0}
-#login button{
- width:100%;padding:8px;
- background:#1e5a6a;color:#fff;border:none
+.header::after{
+  content:"🏠 🛏️ 💡 🚿";
+  font-size:42px;
+  display:block;
+  margin-top:10px;
+  opacity:.9;
 }
-#app{display:none;width:90%;margin:20px auto}
+
+/* ===== BOX ===== */
 .box{
- background:rgba(255,255,255,.97);
- border:3px solid #1e5a6a;
- margin:25px 0;padding:15px;border-radius:8px
+  width:85%;
+  max-width:900px;
+  margin:30px auto;
+  background:#fff;
+  border-radius:18px;
+  box-shadow:
+    0 20px 40px rgba(0,0,0,.25),
+    inset 0 0 0 4px rgba(255,215,150,.15);
+  padding:25px;
 }
-.box h2{
- background:#1e5a6a;color:#fff;
- padding:10px;margin:-15px -15px 15px;
- text-align:center
+.inner{
+  background:#f9fafc;
+  padding:25px;
+  border-radius:15px;
 }
-input,select,textarea{
- width:100%;padding:6px;margin:5px 0
+
+/* ===== TEXT ===== */
+h2{
+  text-align:center;
+  color:#2c3e50;
+  letter-spacing:1px;
 }
-button{padding:7px 14px;margin:5px;cursor:pointer}
-.btn{background:#2fa4b6;color:#fff;border:none}
-.btn-delete{background:#e74c3c;color:#fff;border:none}
-.btn-back{background:#444;color:#fff;border:none}
-table{width:100%;border-collapse:collapse}
-table,th,td{border:1px solid #333}
-th,td{text-align:center;padding:6px}
-caption{font-weight:bold;padding:8px}
-img{border-radius:6px}
+label{
+  display:inline-block;
+  width:160px;
+  margin-bottom:12px;
+}
+
+/* ===== INPUT ===== */
+input{
+  padding:8px;
+  width:220px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+/* ===== BUTTON ===== */
+button{
+  padding:10px 22px;
+  margin:10px;
+  background:linear-gradient(135deg,#ff9966,#ff5e62);
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  box-shadow:0 6px 15px rgba(0,0,0,.25);
+}
+button:hover{opacity:.9}
+
+/* ===== TABLE ===== */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:20px;
+}
+th,td{
+  padding:10px;
+  border-bottom:1px solid #ddd;
+  text-align:center;
+}
+th{
+  background:#2c3e50;
+  color:#fff;
+}
+
+.hidden{display:none}
 </style>
 </head>
 
 <body>
 
-<div id="login">
-<h2>LOGIN KALA TENUN</h2>
-<input id="username" placeholder="Username">
-<input id="password" type="password" placeholder="Password">
-<button onclick="loginUser()">Login</button>
-<p id="error" style="color:red;text-align:center"></p>
+<!-- HEADER -->
+<div class="header">
+  <h1>CLEMENTI HOUSE</h1>
+  <p>Jalan Sungai Raya Dalam</p>
 </div>
 
-<div id="app">
-<button class="btn-back" onclick="logout()">⬅ Logout</button>
-
-<!-- 1. PRODUK -->
-<div class="box">
-<h2>Form Input Produk</h2>
-
-<select id="pilihProduk" onchange="pilihBarang()">
-<option value="">Pilih Produk</option>
-<option value="p1">Kain Tenun Sumba</option>
-<option value="p2">Kain Tenun Flores</option>
-<option value="p3">Kain Tenun Jepara</option>
-<option value="p4">Kain Tenun Lombok</option>
-<option value="p5">Tas Tenun Nusa Tenggara</option>
-</select>
-
-<input id="namaProduk" readonly>
-<input id="hargaProduk" readonly>
-<input id="stokProduk" type="number" placeholder="Stok">
-
-<button class="btn" onclick="simpanProduk()">Simpan</button>
-<button class="btn-delete" onclick="hapusProduk()">Hapus</button>
-
-<table>
-<tr>
-<th>Gambar</th><th>Nama</th><th>Harga</th><th>Stok</th>
-</tr>
-<tbody id="dataProduk"></tbody>
-</table>
+<!-- LOGIN -->
+<div class="box" id="loginBox" style="max-width:420px">
+  <h2>Login Admin</h2>
+  <div class="inner">
+    <label>Username</label><input id="user"><br>
+    <label>Password</label><input id="pass" type="password"><br>
+    <div style="text-align:center">
+      <button onclick="login()">Masuk</button>
+    </div>
+  </div>
 </div>
 
-<!-- 2. PROMOSI -->
-<div class="box">
-<h2>Form Input Promosi</h2>
-<input id="kodePromo" placeholder="Kode Promo">
-<select id="diskonPromo">
-<option value="5">5%</option>
-<option value="10">10%</option>
-</select>
-<input id="tanggalPromo" type="date">
-<input id="ketPromo" placeholder="Keterangan">
-<button class="btn" onclick="simpanPromo()">Simpan</button>
-
-<table>
-<tr><th>Kode</th><th>Diskon</th><th>Tanggal</th><th>Keterangan</th></tr>
-<tbody id="dataPromo"></tbody>
-</table>
+<!-- MENU -->
+<div class="box hidden" id="menuBox">
+  <h2>Dashboard</h2>
+  <div class="inner" style="text-align:center">
+    <button onclick="show('penghuniBox')">🏠 Data Penghuni</button>
+    <button onclick="show('kamarBox')">🛏️ Data Kamar</button>
+    <button onclick="show('transaksiBox')">💳 Transaksi</button>
+    <button onclick="logout()">🚪 Logout</button>
+  </div>
 </div>
 
-<!-- 3. STATUS PESANAN -->
-<div class="box">
-<h2>Status Pesanan</h2>
-<input id="idPesanan" placeholder="ID Pesanan">
-<input id="namaPelanggan" placeholder="Nama Pelanggan">
-<input id="tanggalPesanan" type="date">
-<select id="statusPesanan">
-<option>Diproses</option>
-<option>Dikirim</option>
-<option>Selesai</option>
-</select>
-<button class="btn" onclick="simpanStatus()">Simpan</button>
-
-<table>
-<tr><th>ID</th><th>Nama</th><th>Tanggal</th><th>Status</th></tr>
-<tbody id="dataStatus"></tbody>
-</table>
+<!-- PENGHUNI -->
+<div class="box hidden" id="penghuniBox">
+  <h2>Data Penghuni</h2>
+  <div class="inner">
+    <label>ID</label><input id="p_id"><br>
+    <label>Nama</label><input id="p_nama"><br>
+    <label>JK</label><input id="p_jk"><br>
+    <label>No Telp</label><input id="p_telp"><br>
+    <label>Email</label><input id="p_email"><br>
+    <label>Alamat</label><input id="p_alamat"><br>
+    <label>ID Kamar</label><input id="p_kamar"><br>
+    <button onclick="simpanPenghuni()">Simpan</button>
+    <button onclick="backMenu()">Kembali</button>
+  </div>
+  <table id="tblPenghuni"></table>
 </div>
 
-<!-- 4. PENJUALAN -->
-<div class="box">
-<h2>Data Penjualan</h2>
-
-<input id="tanggalJual" type="date">
-
-<select id="produkJual" onchange="isiHargaJual()">
-<option value="">Pilih Produk</option>
-<option value="p1">Kain Tenun Sumba</option>
-<option value="p2">Kain Tenun Flores</option>
-<option value="p3">Kain Tenun Jepara</option>
-<option value="p4">Kain Tenun Lombok</option>
-<option value="p5">Tas Tenun Nusa Tenggara</option>
-</select>
-
-<input id="jumlahJual" type="number" placeholder="Jumlah">
-<input id="hargaJual" readonly>
-<input id="totalJual" readonly placeholder="Total Otomatis">
-
-<button class="btn" onclick="simpanPenjualan()">Simpan</button>
-
-<table>
-<caption>TABEL DATA PENJUALAN</caption>
-<tr>
-<th>Tanggal</th><th>Produk</th><th>Jumlah</th><th>Harga</th><th>Total</th>
-</tr>
-<tbody id="dataPenjualan">
-<tr><td colspan="5">Belum ada data</td></tr>
-</tbody>
-</table>
+<!-- KAMAR -->
+<div class="box hidden" id="kamarBox">
+  <h2>Data Kamar</h2>
+  <div class="inner">
+    <label>ID</label><input id="k_id"><br>
+    <label>No Kamar</label><input id="k_no"><br>
+    <label>Tipe</label><input id="k_tipe"><br>
+    <label>Harga</label><input id="k_harga"><br>
+    <label>Status</label><input id="k_status"><br>
+    <button onclick="simpanKamar()">Simpan</button>
+    <button onclick="backMenu()">Kembali</button>
+  </div>
+  <table id="tblKamar"></table>
 </div>
 
-<!-- 5. PENCARIAN -->
-<div class="box">
-<h2>Pencarian Produk</h2>
-<input id="namaCari" placeholder="Cari nama produk">
-<button class="btn" onclick="cariProduk()">Cari</button>
-
-<table>
-<tr><th>Nama</th><th>Harga</th><th>Stok</th></tr>
-<tbody id="hasilCari"></tbody>
-</table>
+<!-- TRANSAKSI -->
+<div class="box hidden" id="transaksiBox">
+  <h2>Transaksi</h2>
+  <div class="inner">
+    <label>ID</label><input id="t_id"><br>
+    <label>ID Penghuni</label><input id="t_penghuni"><br>
+    <label>Tanggal</label><input type="date" id="t_tgl"><br>
+    <label>Jumlah</label><input id="t_jumlah"><br>
+    <label>Metode</label><input id="t_metode"><br>
+    <label>Status</label><input id="t_status"><br>
+    <button onclick="simpanTransaksi()">Simpan</button>
+    <button onclick="backMenu()">Kembali</button>
+  </div>
+  <table id="tblTransaksi"></table>
 </div>
 
-<!-- 6. ULASAN -->
-<div class="box">
-<h2>Ulasan Produk</h2>
-<select id="produkUlasan">
-<option>Pilih Produk</option>
-<option>Kain Tenun Sumba</option>
-<option>Kain Tenun Flores</option>
-<option>Kain Tenun Jepara</option>
-<option>Kain Tenun Lombok</option>
-<option>Tas Tenun Nusa Tenggara</option>
-</select>
-<input id="ratingUlasan" type="number" min="1" max="5" placeholder="Rating 1-5">
-<textarea id="komentarUlasan" placeholder="Komentar"></textarea>
-<button class="btn" onclick="kirimUlasan()">Kirim</button>
-
-<table>
-<tr><th>Produk</th><th>Rating</th><th>Komentar</th></tr>
-<tbody id="dataUlasan"></tbody>
-</table>
-</div>
-
-</div>
-
+<!-- SCRIPT -->
 <script>
-let produk=[],promo=[],status=[],penjualan=[],ulasan=[];
+let penghuni=[], kamar=[], transaksi=[];
 
-const katalog={
- p1:{nama:"Kain Tenun Sumba",harga:450000,gambar:"tenun1.jpg"},
- p2:{nama:"Kain Tenun Flores",harga:420000,gambar:"tenun2.jpg"},
- p3:{nama:"Kain Tenun Jepara",harga:400000,gambar:"tenun3.jpg"},
- p4:{nama:"Kain Tenun Lombok",harga:380000,gambar:"tenun4.jpg"},
- p5:{nama:"Tas Tenun Nusa Tenggara",harga:250000,gambar:"tas-tenun.jpg"}
-};
-
-function loginUser(){
- if(username.value=="user"&&password.value=="1234"){
-  login.style.display="none";app.style.display="block";
- }else error.innerText="Login salah";
-}
-function logout(){app.style.display="none";login.style.display="block"}
-
-function pilihBarang(){
- let p=katalog[pilihProduk.value];
- if(!p)return;
- namaProduk.value=p.nama;
- hargaProduk.value="Rp "+p.harga.toLocaleString();
-}
-
-function simpanProduk(){
- let k=katalog[pilihProduk.value];
- if(!k)return alert("Pilih produk");
- produk.push({...k,stok:stokProduk.value});
- tampilProduk();
-}
-
-function tampilProduk(){
- dataProduk.innerHTML="";
- produk.forEach(p=>{
-  dataProduk.innerHTML+=`
-  <tr>
-  <td><img src="${p.gambar}" width="80"></td>
-  <td>${p.nama}</td>
-  <td>Rp ${p.harga.toLocaleString()}</td>
-  <td>${p.stok}</td>
-  </tr>`;
- });
-}
-
-function simpanPromo(){
- dataPromo.innerHTML+=`
- <tr><td>${kodePromo.value}</td><td>${diskonPromo.value}%</td>
- <td>${tanggalPromo.value}</td><td>${ketPromo.value}</td></tr>`;
-}
-
-function simpanStatus(){
- dataStatus.innerHTML+=`
- <tr><td>${idPesanan.value}</td><td>${namaPelanggan.value}</td>
- <td>${tanggalPesanan.value}</td><td>${statusPesanan.value}</td></tr>`;
-}
-
-function isiHargaJual(){
- let p=katalog[produkJual.value];
- if(!p)return;
- hargaJual.value=p.harga;
-}
-
-function simpanPenjualan(){
- let total=jumlahJual.value*hargaJual.value;
- totalJual.value=total;
- if(dataPenjualan.innerText.includes("Belum")){
-  dataPenjualan.innerHTML="";
- }
- dataPenjualan.innerHTML+=`
- <tr>
- <td>${tanggalJual.value}</td>
- <td>${produkJual.options[produkJual.selectedIndex].text}</td>
- <td>${jumlahJual.value}</td>
- <td>${hargaJual.value}</td>
- <td>${total}</td>
- </tr>`;
-}
-
-function cariProduk(){
- hasilCari.innerHTML="";
- produk.forEach(p=>{
-  if(p.nama.toLowerCase().includes(namaCari.value.toLowerCase())){
-   hasilCari.innerHTML+=`
-   <tr><td>${p.nama}</td><td>Rp ${p.harga.toLocaleString()}</td><td>${p.stok}</td></tr>`;
+/* LOGIN */
+function login(){
+  if(user.value==="bayu" && pass.value==="12345"){
+    loginBox.classList.add("hidden");
+    menuBox.classList.remove("hidden");
+  }else{
+    alert("Username atau Password salah");
   }
- });
+}
+function logout(){location.reload();}
+
+/* NAV */
+function show(id){
+  menuBox.classList.add("hidden");
+  document.getElementById(id).classList.remove("hidden");
+}
+function backMenu(){
+  penghuniBox.classList.add("hidden");
+  kamarBox.classList.add("hidden");
+  transaksiBox.classList.add("hidden");
+  menuBox.classList.remove("hidden");
 }
 
-function kirimUlasan(){
- dataUlasan.innerHTML+=`
- <tr><td>${produkUlasan.value}</td><td>${ratingUlasan.value}</td><td>${komentarUlasan.value}</td></tr>`;
- ratingUlasan.value="";komentarUlasan.value="";
+/* CRUD */
+function simpanPenghuni(){
+  penghuni.push({id:p_id.value,nama:p_nama.value});
+  tblPenghuni.innerHTML =
+    "<tr><th>ID</th><th>Nama</th></tr>" +
+    penghuni.map(p=>`<tr><td>${p.id}</td><td>${p.nama}</td></tr>`).join("");
+}
+
+function simpanKamar(){
+  kamar.push({id:k_id.value,no:k_no.value});
+  tblKamar.innerHTML =
+    "<tr><th>ID</th><th>No</th></tr>" +
+    kamar.map(k=>`<tr><td>${k.id}</td><td>${k.no}</td></tr>`).join("");
+}
+
+function simpanTransaksi(){
+  transaksi.push({id:t_id.value,jumlah:t_jumlah.value});
+  tblTransaksi.innerHTML =
+    "<tr><th>ID</th><th>Jumlah</th></tr>" +
+    transaksi.map(t=>`<tr><td>${t.id}</td><td>${t.jumlah}</td></tr>`).join("");
 }
 </script>
 
